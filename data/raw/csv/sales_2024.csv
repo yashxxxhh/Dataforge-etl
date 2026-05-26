@@ -1,0 +1,16 @@
+order_id,customer_id,product_name,category,quantity,unit_price,order_date,region,status
+ORD-001,CUST-101,Wireless Headphones,Electronics,2,89.99,2024-01-15,North,completed
+ORD-002,CUST-102,Office Chair,Furniture,1,299.00,2024-01-16,South,completed
+ORD-003,CUST-103,Python Cookbook,Books,3,45.50,2024-01-17,East,completed
+ORD-004,CUST-104,Standing Desk,Furniture,1,549.00,2024-01-18,West,pending
+ORD-005,CUST-105,USB-C Hub,Electronics,4,35.00,2024-01-19,North,completed
+ORD-006,CUST-106,Ergonomic Mouse,Electronics,2,65.99,2024-01-20,South,cancelled
+ORD-007,CUST-107,Design Patterns Book,Books,1,55.00,2024-01-21,East,completed
+ORD-008,CUST-108,Monitor Stand,Furniture,2,79.99,2024-01-22,West,completed
+ORD-009,CUST-109,Mechanical Keyboard,Electronics,1,149.00,2024-01-23,North,completed
+ORD-010,CUST-110,Notebook Set,Stationery,5,12.99,2024-01-24,South,completed
+ORD-011,CUST-111,Webcam HD,Electronics,1,89.00,2024-01-25,East,completed
+ORD-012,CUST-112,Desk Lamp,Furniture,2,45.00,2024-01-26,West,completed
+ORD-013,,Laptop Stand,Furniture,1,65.00,2024-01-27,North,completed
+ORD-014,CUST-114,Noise Cancelling Earbuds,Electronics,2,199.99,2024-01-28,South,completed
+ORD-015,CUST-115,React Deep Dive,Books,1,49.99,2024-01-29,East,pending

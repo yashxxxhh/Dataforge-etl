@@ -1,0 +1,107 @@
+version: "3.9"
+
+x-airflow-common: &airflow-common
+  image: apache/airflow:2.8.1-python3.11
+
+  environment: &airflow-env
+    AIRFLOW__CORE__EXECUTOR: LocalExecutor
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@postgres-airflow/airflow
+    AIRFLOW__CORE__FERNET_KEY: ""
+    AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "false"
+    AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+    AIRFLOW__WEBSERVER__EXPOSE_CONFIG: "true"
+    AIRFLOW__LOGGING__LOGGING_LEVEL: INFO
+
+    POSTGRES_HOST: postgres-data
+    POSTGRES_PORT: "5432"
+    POSTGRES_DB: dataforge
+    POSTGRES_USER: dataforge
+    POSTGRES_PASSWORD: dataforge123
+
+    AWS_ACCESS_KEY_ID: "${AWS_ACCESS_KEY_ID:-}"
+    AWS_SECRET_ACCESS_KEY: "${AWS_SECRET_ACCESS_KEY:-}"
+    AWS_REGION: "${AWS_REGION:-us-east-1}"
+    S3_BUCKET: "${S3_BUCKET:-dataforge-etl-archive}"
+
+  volumes:
+    - ./dags:/opt/airflow/dags
+    - ./pipelines:/opt/airflow/pipelines
+    - ./data:/opt/airflow/data
+    - ./logs:/opt/airflow/logs
+
+  restart: unless-stopped
+
+
+services:
+
+  postgres-airflow:
+    image: postgres:15-alpine
+    container_name: dataforge-postgres-airflow
+    environment:
+      POSTGRES_USER: airflow
+      POSTGRES_PASSWORD: airflow
+      POSTGRES_DB: airflow
+    volumes:
+      - pg_airflow:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "airflow"]
+      interval: 5s
+      retries: 10
+
+
+  postgres-data:
+    image: postgres:15-alpine
+    container_name: dataforge-postgres-data
+    environment:
+      POSTGRES_USER: dataforge
+      POSTGRES_PASSWORD: dataforge123
+      POSTGRES_DB: dataforge
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql
+    ports:
+      - "5433:5432"
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "dataforge"]
+      interval: 5s
+      retries: 10
+
+
+  airflow-init:
+    <<: *airflow-common
+    container_name: dataforge-airflow-init
+    entrypoint: /bin/bash
+    command:
+      - -c
+      - airflow db migrate && airflow users create --username admin --firstname DataForge --lastname Admin --role Admin --email admin@dataforge.local --password admin
+    restart: "no"
+
+
+  airflow-webserver:
+    <<: *airflow-common
+    container_name: dataforge-airflow-webserver
+    command: webserver
+    ports:
+      - "8080:8080"
+    depends_on:
+      airflow-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+
+  airflow-scheduler:
+    <<: *airflow-common
+    container_name: dataforge-airflow-scheduler
+    command: scheduler
+    depends_on:
+      airflow-init:
+        condition: service_completed_successfully
+
+
+volumes:
+  pg_airflow:
+  pg_data:

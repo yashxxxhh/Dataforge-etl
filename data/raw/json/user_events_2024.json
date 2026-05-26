@@ -1,0 +1,12 @@
+[
+  {"event_id": "EVT-001", "user_id": "USR-201", "event_type": "page_view", "page": "/dashboard", "session_id": "SES-A1", "timestamp": "2024-01-15T09:00:00Z", "device": "desktop", "country": "US", "duration_seconds": 45},
+  {"event_id": "EVT-002", "user_id": "USR-201", "event_type": "click", "page": "/products", "session_id": "SES-A1", "timestamp": "2024-01-15T09:01:20Z", "device": "desktop", "country": "US", "duration_seconds": 0},
+  {"event_id": "EVT-003", "user_id": "USR-202", "event_type": "page_view", "page": "/home", "session_id": "SES-B2", "timestamp": "2024-01-15T10:15:00Z", "device": "mobile", "country": "UK", "duration_seconds": 30},
+  {"event_id": "EVT-004", "user_id": "USR-203", "event_type": "purchase", "page": "/checkout", "session_id": "SES-C3", "timestamp": "2024-01-15T11:30:00Z", "device": "tablet", "country": "CA", "duration_seconds": 120},
+  {"event_id": "EVT-005", "user_id": "USR-202", "event_type": "page_view", "page": "/about", "session_id": "SES-B2", "timestamp": "2024-01-15T10:16:10Z", "device": "mobile", "country": "UK", "duration_seconds": 25},
+  {"event_id": "EVT-006", "user_id": "USR-204", "event_type": "signup", "page": "/register", "session_id": "SES-D4", "timestamp": "2024-01-15T12:00:00Z", "device": "desktop", "country": "AU", "duration_seconds": 200},
+  {"event_id": "EVT-007", "user_id": null, "event_type": "page_view", "page": "/blog", "session_id": "SES-E5", "timestamp": "2024-01-15T13:45:00Z", "device": "mobile", "country": "IN", "duration_seconds": 90},
+  {"event_id": "EVT-008", "user_id": "USR-205", "event_type": "purchase", "page": "/checkout", "session_id": "SES-F6", "timestamp": "2024-01-15T14:20:00Z", "device": "desktop", "country": "US", "duration_seconds": 95},
+  {"event_id": "EVT-009", "user_id": "USR-206", "event_type": "click", "page": "/products", "session_id": "SES-G7", "timestamp": "2024-01-15T15:00:00Z", "device": "mobile", "country": "DE", "duration_seconds": 0},
+  {"event_id": "EVT-010", "user_id": "USR-203", "event_type": "logout", "page": "/dashboard", "session_id": "SES-C3", "timestamp": "2024-01-15T11:35:00Z", "device": "tablet", "country": "CA", "duration_seconds": 5}
+]
